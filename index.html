@@ -2,59 +2,154 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <link rel="icon" type="image/x-icon" href="/images/logo/favicon.ico">
     <link rel="stylesheet" href="css/styles-nowheel-v2.css">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/custom.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=Montserrat:wght@800&display=swap" rel="stylesheet">
     <title>Have I Seen This?</title>
 </head>
 <body>
 
-<img src="images/logo/white-logo-1.svg" class="logo1"></img>
+    <div class="page-content">
 
-<h1 class="website-title">Find out what to watch next!</h1>
+    <header class="app-header">
+        <button id="history-toggle" class="history-toggle" aria-label="History">
+            <span></span><span></span><span></span>
+        </button>
+        <img src="images/logo/white-logo-1.svg" class="logo1" alt="Logo">
+    </header>
 
-<section id="filter-section">
-    <div id="year-filter">
-        <label for="year-from">Year From:</label>
-        <select id="year-from"></select>
-        <label for="year-to">Year To:</label>
-        <select id="year-to"></select>
-    </div>
-    <div id="type-filter">
-        <label for="media-type">Movie or TV Show:</label>
-        <select id="media-type"></select>
-    </div>
-    <div id="genre-filter-container">
-        <button id="toggle-genre-filter">Toggle Genre Filter</button>
-        <div id="genre-filter"></div>
-    </div>
-    <button id="apply-filters">Apply Filters</button>
-</section>
+    <!-- History Sidebar -->
+    <div id="history-backdrop" class="history-backdrop"></div>
+    <aside id="history-sidebar" class="history-sidebar">
+        <div class="history-header">
+            <h3>History</h3>
+            <button id="history-close" class="history-close">✕</button>
+        </div>
+        <div id="history-list" class="history-list">
+            <p class="history-empty">No spins yet. Start spinning!</p>
+        </div>
+    </aside>
 
-<section id="movie-box-section">
-    <div class="movie-box">
-        <div class="movie-poster-container">
-            <img id="leftmost-movie-poster" src="" alt="Leftmost Movie Poster">
-        </div>
-        <div class="movie-poster-container">
-            <img id="left-movie-poster" src="" alt="Left Movie Poster">
-        </div>
-        <div class="movie-poster-container main-poster">
-            <img id="current-movie-poster" src="" alt="Current Movie Poster">
-        </div>
-        <div class="movie-poster-container">
-            <img id="right-movie-poster" src="" alt="Right Movie Poster">
-        </div>
-        <div class="movie-poster-container">
-            <img id="rightmost-movie-poster" src="" alt="Rightmost Movie Poster">
-        </div>
-    </div>
-    <h2 id="movie-title"></h2>
-    <button id="spin-button">Spin</button>
-</section>
+    <main class="main-container">
+        <section class="showcase-section">
+            <div class="stage-container">
+                <div class="stage">
+                    <div class="viewport-mask"></div>
+                    <div id="wheel-track" class="wheel-track"></div>
+                </div>
+            </div>
+        </section>
 
-<script src="js/no-wheel-mode-v2.js" type="module"></script>
-<script src="js/apikey.js" type="module"></script>
+        <section class="result-area" id="result-area-section">
+            <div class="result-inner">
+                <div class="movie-info-overlay">
+                    <h2 id="movie-title">Ready to Spin?</h2>
+                </div>
+                <div class="button-area">
+                    <button id="more-info-button" style="display:none;">MORE INFO</button>
+                    <button id="spin-button">SPIN THE WHEEL</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Movie Info Modal -->
+        <div id="movie-modal" class="modal-overlay">
+            <div class="modal-box">
+                <button id="modal-close-btn" class="modal-close-btn">✕</button>
+                <div class="modal-poster-wrap">
+                    <img id="modal-poster" src="" alt="">
+                </div>
+                <div class="modal-content">
+                    <h2 id="modal-title"></h2>
+                    <div class="modal-meta">
+                        <span id="modal-year"></span>
+                        <span id="modal-rating"></span>
+                        <span id="modal-runtime"></span>
+                    </div>
+                    <p id="modal-overview"></p>
+                    <div id="modal-trailer-wrap" class="modal-trailer-wrap"></div>
+                    <button class="modal-close-bottom-btn">CLOSE</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fullscreen poster viewer -->
+        <div id="poster-fullscreen" class="poster-fullscreen">
+            <img id="poster-fullscreen-img" src="" alt="">
+        </div>
+
+        <section class="filter-bottom-area">
+            <div class="filter-card">
+                <div class="filter-row">
+                    <div class="filter-item">
+                        <label>Media Type</label>
+                        <select id="media-type">
+                            <option value="movie">Movies</option>
+                            <option value="tv">TV Shows</option>
+                        </select>
+                    </div>
+                    <div class="filter-item">
+                        <label>Release Years</label>
+                        <div class="year-inputs">
+                            <select id="year-from"></select>
+                            <select id="year-to"></select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="filter-row">
+                    <div class="filter-item">
+                        <label>Min. Rating</label>
+                        <select id="min-rating">
+                            <option value="">Any</option>
+                            <option value="5">5+</option>
+                            <option value="6">6+</option>
+                            <option value="7">7+</option>
+                            <option value="8">8+</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="filter-row">
+                    <div class="filter-item">
+                        <label>Languages</label>
+                        <div class="autocomplete-wrap">
+                            <input type="text" id="language-input" class="autocomplete-input" placeholder="Type a language...">
+                            <div id="language-dropdown" class="autocomplete-dropdown"></div>
+                        </div>
+                        <div id="language-chips" class="mini-chips"></div>
+                    </div>
+                    <div class="filter-item">
+                        <label>Countries</label>
+                        <div class="autocomplete-wrap">
+                            <input type="text" id="country-input" class="autocomplete-input" placeholder="Type a country...">
+                            <div id="country-dropdown" class="autocomplete-dropdown"></div>
+                        </div>
+                        <div id="country-chips" class="mini-chips"></div>
+                    </div>
+                </div>
+
+                <div class="filter-item">
+                    <label>Genres</label>
+                    <div id="genre-filter" class="genre-chips"></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <img src="images/tmdb/primary-full.svg" class="tmdb-logo" alt="The Movie Database (TMDB)">
+        <p class="tmdb-credit">
+            Movie and TV show data provided by <a href="https://www.themoviedb.org" target="_blank" rel="noopener">The Movie Database (TMDB)</a>. 
+            This product uses the TMDB API but is not endorsed or certified by TMDB.
+        </p>
+    </footer>
+
+    </div><!-- end .page-content -->
+
+    <script src="js/apikey.js"></script>
+    <script src="js/no-wheel-mode-v2.js"></script>
 </body>
 </html>

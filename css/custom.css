@@ -1,0 +1,9 @@
+@media (max-width: 768px) {
+    .result-area {
+        padding: 0px 20px 20px 20px;
+    }
+
+    #movie-title {
+        margin-bottom: 18px;
+    }
+}
